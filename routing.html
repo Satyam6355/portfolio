@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  body { margin: 0; background: #0f0f0f; }
+  a { color: #ff5a1f; text-decoration: none; }
+  a:hover { color: #ff7742; }
+  * { box-sizing: border-box; }
+  ::selection { background: #ff5a1f; color: #180600; }
+</style>
+</helmet>
+
+<div style="background: #0f0f0f; color: #f2efe9; font-family: 'Archivo', sans-serif; min-height: 100vh;">
+
+  <div style="position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px 36px; border-bottom: 2px solid #262626; background: rgba(15,15,15,0.94); backdrop-filter: blur(8px); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+    <a href="index.html" style="color: #ff5a1f; font-weight: 700;">←</a>
+    <div style="display: flex; gap: 26px; color: #8c8880;">
+      <a href="order-book.html" style="color: #8c8880;" style-hover="color: #ff5a1f;">01 Order book</a>
+      <a href="gemm.html" style="color: #8c8880;" style-hover="color: #ff5a1f;">02 GEMM</a>
+      <span style="color: #f2efe9;">03 Routing</span>
+    </div>
+  </div>
+
+  <div style="position: relative; border-bottom: 2px solid #262626; overflow: hidden;">
+    <div style="position: absolute; inset: 0; opacity: 0.32; font-size: 0; color: transparent;">
+      <image-slot id="rt-hero-bg" shape="rect" fit="cover" placeholder="Drop a graph / network / city-grid visual"></image-slot>
+    </div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, #0f0f0f 10%, rgba(15,15,15,0.88) 52%, rgba(15,15,15,0.4) 100%);"></div>
+    <div style="position: relative; padding: 64px 36px 48px; display: flex; flex-direction: column; gap: 28px;">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #ff5a1f;">Project 03 · Sep – Nov 2025</span>
+      <h1 style="margin: 0; font-size: 104px; line-height: 0.86; font-weight: 900; letter-spacing: -0.045em; text-transform: uppercase; max-width: 1100px;">Delivery Route<br>Optimization <span style="color: #ff5a1f;">Engine</span></h1>
+      <p style="margin: 0; font-size: 25px; line-height: 1.45; font-weight: 500; max-width: 860px; text-wrap: pretty;">A C++ multi-stop route planner for up to 20 nodes — Dijkstra for the legs, greedy TSP heuristics for the order, and dynamic re-routing when the map changes mid-run.</p>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #a5a09a; max-width: 800px;">C++ · Graph theory · Dijkstra's algorithm · Travelling Salesman heuristics · OOP</span>
+      <a href="https://github.com/Satyam6355/Final-DSA-Project" target="_blank" rel="noopener" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 14px 22px; background: #ff5a1f; color: #180600; align-self: flex-start;" style-hover="background: #ff7742; color: #180600;">Source on GitHub ↗</a>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 2px solid #262626;">
+    <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+      <div style="padding: 28px; border-right: 1px solid #262626; display: flex; flex-direction: column; gap: 8px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 500; color: #ff5a1f; letter-spacing: -0.03em;">{{ s.value }}</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8c8880; line-height: 1.55;">{{ s.label }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1.25fr 1fr; border-bottom: 2px solid #262626;">
+    <div style="padding: 48px 36px; border-right: 1px solid #262626; display: flex; flex-direction: column; gap: 40px;">
+      <sc-for list="{{ sections }}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #8c8880;">{{ s.label }}</h2>
+          <span style="font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15;">{{ s.heading }}</span>
+          <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #a5a09a; max-width: 660px; text-wrap: pretty;">{{ s.body }}</p>
+          <ul style="margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #cfc9c1;">
+            <sc-for list="{{ s.bullets }}" as="b" hint-placeholder-count="3">
+              <li>{{ b }}</li>
+            </sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding: 48px 36px; display: flex; flex-direction: column; gap: 28px;">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff5a1f;">Planned route</span>
+        <div style="position: relative; width: 100%; aspect-ratio: 4/3; border: 2px solid #2e2b28;">
+          <image-slot id="rt-fig-1" shape="rect" fit="contain" placeholder="Drop a plotted route / graph screenshot"></image-slot>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff5a1f;">Solver in action</span>
+        <div style="position: relative; width: 100%; aspect-ratio: 16/9; border: 2px solid #2e2b28;">
+          <image-slot id="rt-fig-2" shape="rect" fit="cover" placeholder="Drop a console output screenshot"></image-slot>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #ff5a1f;">Complexity</span>
+        <div style="display: flex; flex-direction: column;">
+          <sc-for list="{{ table }}" as="r" hint-placeholder-count="5">
+            <div style="display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px dashed #2e2b28; font-family: 'JetBrains Mono', monospace; font-size: 13px;">
+              <span style="color: #8c8880;">{{ r.k }}</span>
+              <span style="color: #f2efe9;">{{ r.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="index.html" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 48px 36px; background: #ff5a1f; color: #180600;" style-hover="background: #ff7742; color: #180600;">
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700;">That's the set — back to</span>
+      <span style="font-size: 46px; font-weight: 900; letter-spacing: -0.035em; text-transform: uppercase; line-height: 1;">Satyam Varu · Home</span>
+    </div>
+    <span style="font-size: 64px; font-weight: 900;">←</span>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      stats: [
+        { value: '35%', label: 'Shorter modelled distance vs naive order' },
+        { value: '20', label: 'Stops supported per plan' },
+        { value: 'O(n log n)', label: 'Dynamic re-route recomputation' },
+        { value: 'C++', label: 'OOP, no external solver' }
+      ],
+      sections: [
+        {
+          label: 'The problem', heading: 'Shortest legs are easy. The order of stops is the hard part.',
+          body: 'A delivery run is two problems stacked: find the cheapest path between any two stops, then choose the sequence to visit them all. The first is exactly Dijkstra; the second is the travelling salesman problem, which for a real dispatcher has to answer in milliseconds, not minutes.',
+          bullets: ['Dijkstra over an adjacency-list graph for pairwise leg costs', 'Greedy TSP heuristics to order up to 20 stops', 'Object-oriented C++ structure — graph, planner and route as separate concerns']
+        },
+        {
+          label: 'Results', heading: '35% less modelled distance than visiting stops as they arrive.',
+          body: 'Benchmarked against naive ordering — servicing stops in the order they were entered — the planner cut modelled travel distance by 35% across test scenarios, using only heuristics that stay cheap enough to re-run live.',
+          bullets: ['35% distance reduction vs naive ordering', 'Priority-queue Dijkstra: O((V + E) log V) worst case per query', 'Deterministic results — same input, same route']
+        },
+        {
+          label: 'Dynamic re-routing', heading: 'Plans change; the route recomputes in O(n log n).',
+          body: 'When a stop is added, dropped or blocked mid-run, the engine reuses the existing solution instead of starting over, recomputing in O(n log n) so the driver gets an updated sequence immediately rather than a fresh plan later.',
+          bullets: ['Incremental recomputation on stop insert / removal', 'Adjacency-list graph with priority queues throughout', 'Handles blocked edges without rebuilding the graph']
+        }
+      ],
+      table: [
+        { k: 'Nodes supported', v: 'Up to 20 stops' },
+        { k: 'Shortest path', v: "Dijkstra, O((V + E) log V)" },
+        { k: 'Ordering', v: 'Greedy TSP heuristic' },
+        { k: 'Re-route', v: 'O(n log n)' },
+        { k: 'Data structure', v: 'Adjacency list + priority queue' },
+        { k: 'Language', v: 'C++ (OOP)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

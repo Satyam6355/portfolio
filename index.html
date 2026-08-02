@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&amp;family=Archivo:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  body { margin: 0; background: #0f0f0f; }
+  a { color: #ff5a1f; text-decoration: none; }
+  a:hover { color: #ff7742; }
+  * { box-sizing: border-box; }
+  ::selection { background: #ff5a1f; color: #180600; }
+</style>
+</helmet>
+
+<div style="background: #0f0f0f; color: #f2efe9; font-family: 'Archivo', sans-serif; min-height: 100vh;">
+
+  <div style="position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px 36px; border-bottom: 2px solid #262626; background: rgba(15,15,15,0.94); backdrop-filter: blur(8px); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;">
+    <a href="index.html" style="color: #ff5a1f; font-weight: 700;">Satyam Varu</a>
+    <div style="display: flex; gap: 26px; color: #8c8880;">
+      <a href="#work" style="color: #8c8880;" style-hover="color: #ff5a1f;">Work</a>
+      <a href="#experience" style="color: #8c8880;" style-hover="color: #ff5a1f;">Experience</a>
+      <a href="#notes" style="color: #8c8880;" style-hover="color: #ff5a1f;">Notes</a>
+      <a href="#contact" style="color: #8c8880;" style-hover="color: #ff5a1f;">Contact</a>
+      <a href="https://drive.google.com/file/d/1i35ixdfWHKsk_t4XikJmrATJFMx8F_Pb/view?usp=sharing" target="_blank" rel="noopener" style="color: #ff5a1f;" style-hover="color: #ff7742;">Résumé ↗</a>
+    </div>
+  </div>
+
+  <div style="position: relative; border-bottom: 2px solid #262626; overflow: hidden;">
+    <div style="position: absolute; inset: 0; opacity: 0.3; font-size: 0; color: transparent;">
+      <image-slot id="home-hero-bg" shape="rect" fit="cover" placeholder=" "></image-slot>
+    </div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, #0f0f0f 8%, rgba(15,15,15,0.86) 46%, rgba(15,15,15,0.45) 100%);"></div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,90,31,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,90,31,0.06) 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+    <div style="position: relative; padding: 96px 36px 88px; display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: center; min-height: 78vh;">
+      <div style="position: relative; width: 100%; aspect-ratio: 4/5; border: 2px solid #ff5a1f;">
+        <img src="uploads/photo-1785498193353.jpeg" alt="Satyam Varu" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 32px;">
+        <h1 style="margin: 0; font-size: clamp(64px, 9vw, 140px); line-height: 0.86; font-weight: 900; letter-spacing: -0.05em; text-transform: uppercase;">Satyam<br><span style="color: #ff5a1f;">Varu</span></h1>
+        <div style="display: flex; flex-direction: column; gap: 14px; font-family: 'JetBrains Mono', monospace;">
+          <span style="font-size: 19px; line-height: 1.6; color: #f2efe9;">B.Tech Electrical Engineering<br><span style="color: rgb(255, 90, 31);">IIT Jodhpur</span> · 2024–2028</span>
+          <span style="font-size: 19px; line-height: 1.6; color: #a5a09a;">Living in Rajkot, Gujarat, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="work" style="border-bottom: 2px solid #262626;">
+    <div style="padding: 34px 36px 20px; display: flex; justify-content: space-between; align-items: baseline;">
+      <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #8c8880;">Projects</h2>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #46433f;">03 / 03</span>
+    </div>
+    <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+      <a href="{{ p.href }}" style="display: grid; grid-template-columns: 92px 1fr 300px; gap: 32px; padding: 38px 36px; border-top: 1px solid #262626; color: #f2efe9;" style-hover="background: #161514; color: #f2efe9;">
+        <span style="font-size: 54px; font-weight: 900; color: #2e2b28; line-height: 0.9;">{{ p.num }}</span>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <span style="font-size: 40px; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; text-transform: uppercase;">{{ p.name }}</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #ff5a1f;">{{ p.date }}</span>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #a5a09a; max-width: 560px;">{{ p.blurb }}</p>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; color: #cfc9c1; margin-top: 4px;">
+            <sc-for list="{{ p.metrics }}" as="m" hint-placeholder-count="3">
+              <span style="padding-bottom: 8px; border-bottom: 1px dashed #2e2b28;">{{ m }}</span>
+            </sc-for>
+          </div>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #ff5a1f; margin-top: 6px;">Read case study →</span>
+        </div>
+        <div style="position: relative; width: 100%; aspect-ratio: 4/3; border: 2px solid #2e2b28;">
+          <image-slot id="{{ p.slotId }}" shape="rect" fit="cover" placeholder="{{ p.slotHint }}"></image-slot>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+
+  <div style="border-bottom: 2px solid #262626;">
+    <div style="padding: 34px 36px 20px; display: flex; justify-content: space-between; align-items: baseline;">
+      <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #8c8880;">Bench &amp; floor</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 0 36px 36px;">
+      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-if value="{{ g.pdf }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ g.pdf }}" onClick="{{ openPdf }}" style="position: relative; display: block; cursor: pointer; width: 100%; aspect-ratio: 1/1; border: 1px solid #2e2b28; background: #161514; overflow: hidden;" style-hover="border-color: #ff5a1f;">
+              <iframe src="{{ g.pdfView }}" title="{{ g.caption }}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; background: #f2efe9;"></iframe>
+              <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 10px; background: rgba(15,15,15,0.9); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff5a1f;">{{ pdfCta }}</span>
+            </a>
+          </sc-if>
+          <sc-if value="{{ g.showSlot }}" hint-placeholder-val="{{ true }}">
+            <div style="position: relative; width: 100%; aspect-ratio: 1/1; border: 1px solid #2e2b28;">
+              <image-slot id="{{ g.slotId }}" shape="rect" fit="cover" placeholder="{{ g.hint }}"></image-slot>
+            </div>
+          </sc-if>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #8c8880;">{{ g.caption }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="experience" style="display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid #262626;">
+    <div style="padding: 48px 36px; border-right: 1px solid #262626; display: flex; flex-direction: column; gap: 30px;">
+      <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #8c8880;">Experience &amp; education</h2>
+      <sc-for list="{{ timeline }}" as="t" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding-left: 18px; border-left: 3px solid #ff5a1f;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8c8880;">{{ t.date }}</span>
+          <span style="font-size: 25px; font-weight: 700; letter-spacing: -0.02em;">{{ t.role }}</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ff5a1f;">{{ t.org }}</span>
+          <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #a5a09a;">{{ t.detail }}</p>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding: 48px 36px; display: flex; flex-direction: column; gap: 34px;">
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #8c8880;">Stack</h2>
+        <sc-for list="{{ skills }}" as="g" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff5a1f;">{{ g.label }}</span>
+            <span style="font-size: 15px; line-height: 1.55; color: #cfc9c1;">{{ g.items }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #8c8880;">Achievements</h2>
+        <sc-for list="{{ awards }}" as="a" hint-placeholder-count="2">
+          <span style="font-size: 15px; line-height: 1.55; color: #cfc9c1;">{{ a }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div id="notes" style="padding: 48px 36px; border-bottom: 2px solid #262626; display: flex; flex-direction: column; gap: 24px;">
+    <h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #8c8880;">Notes — in draft</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+      <sc-for list="{{ writing }}" as="w" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid #262626;" style-hover="border-color: #3a3a3a;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #ff5a1f;">{{ w.kicker }}</span>
+          <span style="font-size: 20px; line-height: 1.35; font-weight: 700; letter-spacing: -0.015em;">{{ w.title }}</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #57534e; margin-top: auto;">draft</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div id="contact" style="padding: 56px 36px; display: flex; justify-content: space-between; align-items: center; gap: 32px; background: #ff5a1f; color: #180600; scroll-margin-top: 56px;">
+    <span style="font-size: 46px; font-weight: 900; letter-spacing: -0.035em; text-transform: uppercase; line-height: 1;">Let's build something<br>that closes timing.</span>
+    <div style="display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; text-align: right;">
+      <a href="mailto:varusatyam2@gmail.com" style="color: #180600;" style-hover="color: #3a1200;">varusatyam2@gmail.com</a>
+      <a href="tel:+917778015145" style="color: #180600;" style-hover="color: #3a1200;">+91 77780 15145</a>
+      <span style="display: flex; gap: 14px; justify-content: flex-end; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;">
+        <a href="https://github.com/Satyam6355" target="_blank" rel="noopener" style="color: #180600;" style-hover="color: #3a1200;">GitHub</a>
+        <a href="https://in.linkedin.com/in/satyam-varu-700b5b312" target="_blank" rel="noopener" style="color: #180600;" style-hover="color: #3a1200;">LinkedIn</a>
+        <a href="https://hdlbits.01xz.net/wiki/Special:VlgStats/502326D26AC89158" target="_blank" rel="noopener" style="color: #180600;" style-hover="color: #3a1200;">HDLBits</a>
+      </span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { pdfLoading: false };
+
+  openPdf = (e) => {
+    e.preventDefault();
+    const href = e.currentTarget.getAttribute('href');
+    const url = new URL(href, document.baseURI).href;
+    const w = window.open('', '_blank');
+    this.setState({ pdfLoading: true });
+    fetch(url)
+      .then(r => r.blob())
+      .then(b => {
+        const blobUrl = URL.createObjectURL(b.type ? b : new Blob([b], { type: 'application/pdf' }));
+        if (w) w.location = blobUrl; else window.location.href = blobUrl;
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 120000);
+      })
+      .catch(() => { if (w) w.location = url; })
+      .then(() => this.setState({ pdfLoading: false }));
+  };
+
+  renderVals() {
+    return {
+      openPdf: this.openPdf,
+      pdfCta: this.state.pdfLoading ? 'Opening…' : 'Open PDF ↗',
+      projects: [
+        {
+          num: '01', name: 'FPGA Limit Order Book', date: 'Jul 2026', href: 'order-book.html',
+          slotId: 'home-proj-1', slotHint: 'Artix-7 board / die shot',
+          blurb: 'Synthesizable SystemVerilog limit order book: parses an ITCH-style binary feed and maintains a 4096-level aggregated book in BRAM with deterministic, data-independent latency.',
+          metrics: ['2–4 cycles per message, data-independent', 'Fmax ~58 → ~120 MHz after pipelining the BBO encoder', '25,000+ messages bit-exact vs Python model · 0 mismatches']
+        },
+        {
+          num: '02', name: 'Systolic GEMM Accelerator', date: 'Jun – Jul 2026', href: 'gemm.html',
+          slotId: 'home-proj-2', slotHint: 'GPU / accelerator silicon art',
+          blurb: 'Parameterized output-stationary systolic-array GEMM accelerator (int8×int8→int32) — an N×N MAC processing-element mesh with skew-buffer feeders and a control FSM.',
+          metrics: ['Fmax 521 → 940 MHz (1.8×) via MAC pipelining', 'Critical paths pinpointed with Yosys + OpenSTA', '30+ cocotb trials vs NumPy golden model · 0 mismatches']
+        },
+        {
+          num: '03', name: 'Route Optimization Engine', date: 'Sep – Nov 2025', href: 'routing.html',
+          slotId: 'home-proj-3', slotHint: 'Graph / network visual',
+          blurb: 'Multi-stop delivery route planner in C++ for up to 20 nodes, combining Dijkstra with greedy TSP heuristics and dynamic re-routing.',
+          metrics: ['35% shorter modelled travel distance vs naive ordering', 'O(n log n) re-route recomputation', 'O((V+E) log V) worst-case queries']
+        }
+      ],
+      stats: [
+        { value: '940', label: 'MHz Fmax, GEMM accelerator' },
+        { value: '182', label: 'HDLBits problems — all solved' },
+        { value: '4096', label: 'Price levels held in BRAM' },
+        { value: 'Top 10', label: 'SBI Hackathon, fintech track' }
+      ],
+      gallery: [
+        { slotId: 'home-gal-1', hint: 'BLDC motor / ESC bench setup', caption: 'Motors with esc', showSlot: true },
+        { slotId: 'home-gal-2', hint: 'LT/HT switchgear panel photo', caption: 'LT/HT panel builds', showSlot: true },
+        { slotId: 'home-gal-3', hint: 'FPGA board close-up', caption: 'Artix-7 bring-up', showSlot: true },
+        { slotId: 'home-gal-4', hint: 'Transformer / power hardware', caption: 'Power hardware', showSlot: true }
+      ],
+      skills: [
+        { label: 'Languages & HDL', items: 'C, C++, Python, Verilog, SystemVerilog' },
+        { label: 'Hardware & embedded', items: 'FPGA, Arduino microcontrollers, PWM, ESC, IMU/MEMS sensors, BLDC motors, LT/HT panels, relay protection' },
+        { label: 'Tools', items: 'AMD Vivado, cocotb, Icarus Verilog, Yosys, OpenSTA, Fusion 360, LTspice, Multisim, Git, AutoCAD, Verilator' },
+        { label: 'Core domains', items: 'Digital design & computer architecture, DSA, analog circuits, signals & systems, machine learning, probability & statistics' }
+      ],
+      timeline: [
+        { date: 'May – Jun 2026', role: 'Electrical Engineering Intern', org: 'Synchro Electricals Pvt. Ltd. · Rajkot', detail: 'LT/HT switchgear and motor control panels to IEC 60439 — design, assembly and Factory Acceptance Testing across 3 concurrent builds. Read SLDs, wiring schematics and AutoCAD layouts into physical panel configurations, and documented BOM → busbar sizing → cable termination → FAT sign-off for full production traceability.' },
+        { date: '2024 – 2028', role: 'B.Tech, Electrical Engineering', org: 'Indian Institute of Technology Jodhpur', detail: 'Coursework in digital design & Verilog, computer architecture, data structures & algorithms, analog circuits, machine learning, signals & systems, engineering electromagnetics, probability & statistics.' }
+      ],
+      awards: [
+        'Solved the complete HDLBits practice set — all 182 Verilog problems.',
+        'Top 10 finalist, State Bank of India Hackathon (fintech track), hosted at IIT Jodhpur.',
+        ''
+      ],
+      writing: [
+        { kicker: 'RTL', title: 'Why a bitmap plus hierarchical priority encoder beats a comparator tree for BBO' },
+        { kicker: 'Timing', title: 'Reading an OpenSTA report until Fmax stops moving' },
+        { kicker: 'Off-topic', title: 'Notes on Indian macro policy, from an engineer’s desk' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
